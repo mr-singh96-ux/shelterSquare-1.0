@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/kabir/OneDrive%20-%20CHITKARA%20UNIVERSITY/Chitkara%20University/Sem%203%20%28July-Dec%2025%29/FEE%20II%20-%20%28Prof.%20Vamsi%29/ShelterSquare/app/admin/loading.jsx"],"sourcesContent":["export default function Loading() {\n  return null\n}\n"],"names":[],"mappings":";;;;AAAe,SAAS;IACtB,OAAO;AACT","debugId":null}}]
+}

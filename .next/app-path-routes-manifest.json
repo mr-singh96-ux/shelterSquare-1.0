@@ -1,0 +1,23 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/admin/page": "/admin",
+  "/api/chat/route": "/api/chat",
+  "/api/properties/[id]/route": "/api/properties/[id]",
+  "/api/properties/route": "/api/properties",
+  "/api/vendor/inquiries/route": "/api/vendor/inquiries",
+  "/api/vendor/properties/route": "/api/vendor/properties",
+  "/contact/page": "/contact",
+  "/favorites/page": "/favorites",
+  "/login/page": "/login",
+  "/page": "/",
+  "/profile/page": "/profile",
+  "/properties/[id]/page": "/properties/[id]",
+  "/properties/page": "/properties",
+  "/property/[id]/page": "/property/[id]",
+  "/search/page": "/search",
+  "/signup/page": "/signup",
+  "/vendor/inquiries/page": "/vendor/inquiries",
+  "/vendor/page": "/vendor"
+}

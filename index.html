@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shelter Square - Find Your Dream Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #b8765f;
+            --primary-dark: #9d6450;
+            --primary-light: #c98970;
+            --accent: #2c2c2c;
+            --light-bg: #f9f7f4;
+            --white: #ffffff;
+            --text: #3a3a3a;
+            --text-light: #6b6b6b;
+            --border: #e8e8e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(184, 118, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(184, 118, 95, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 500px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--light-bg);
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Featured Properties */
+        .featured {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .featured-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .featured-header h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .featured-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .property-info {
+            padding: 1.5rem;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .property-address {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .property-detail {
+            text-align: center;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .view-btn {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            padding: 5rem 5%;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .features-header h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(184, 118, 95, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 5%;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            background: var(--white);
+            color: var(--primary);
+            padding: 1rem 3rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--accent);
+            color: var(--white);
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 3rem 5%;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .featured-header h2,
+            .features-header h2,
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script>
+        const { useState } = React;
+
+        function App() {
+            const [activeNav, setActiveNav] = useState('home');
+
+            const properties = [
+                {
+                    id: 1,
+                    title: "Luxury Modern Penthouse",
+                    address: "Downtown Metropolitan Area",
+                    price: "$2,450,000",
+                    beds: 4,
+                    baths: 3,
+                    sqft: "3,500 sq ft",
+                    image: "/placeholder.svg?height=250&width=320"
+                },
+                {
+                    id: 2,
+                    title: "Elegant Suburban Villa",
+                    address: "Green Valley Heights",
+                    price: "$1,850,000",
+                    beds: 5,
+                    baths: 4,
+                    sqft: "4,200 sq ft",
+                    image: "/placeholder.svg?height=250&width=320"
+                },
+                {
+                    id: 3,
+                    title: "Contemporary Waterfront Home",
+                    address: "Beachside Promenade",
+                    price: "$3,200,000",
+                    beds: 6,
+                    baths: 5,
+                    sqft: "5,100 sq ft",
+                    image: "/placeholder.svg?height=250&width=320"
+                },
+                {
+                    id: 4,
+                    title: "Historic Townhouse",
+                    address: "Heritage District",
+                    price: "$950,000",
+                    beds: 3,
+                    baths: 2,
+                    sqft: "2,100 sq ft",
+                    image: "/placeholder.svg?height=250&width=320"
+                },
+                {
+                    id: 5,
+                    title: "Modern Urban Loft",
+                    address: "Art District Quarter",
+                    price: "$1,200,000",
+                    beds: 2,
+                    baths: 2,
+                    sqft: "1,800 sq ft",
+                    image: "/placeholder.svg?height=250&width=320"
+                },
+                {
+                    id: 6,
+                    title: "Estate Country Manor",
+                    address: "Rolling Hills Region",
+                    price: "$2,750,000",
+                    beds: 7,
+                    baths: 6,
+                    sqft: "6,500 sq ft",
+                    image: "/placeholder.svg?height=250&width=320"
+                }
+            ];
+
+            return (
+                <div>
+                    {/* Navigation */}
+                    <nav>
+                        <div className="logo">🏠 Shelter Square</div>
+                        <ul>
+                            <li><a href="#" onClick={() => setActiveNav('home')}>Home</a></li>
+                            <li><a href="#" onClick={() => setActiveNav('properties')}>Properties</a></li>
+                            <li><a href="#" onClick={() => setActiveNav('about')}>About Us</a></li>
+                            <li><a href="#" onClick={() => setActiveNav('contact')}>Contact</a></li>
+                            <li><button className="nav-btn">Schedule Tour</button></li>
+                        </ul>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section className="hero">
+                        <div className="hero-content">
+                            <h1>Find Your Dream Home with Shelter Square</h1>
+                            <p>Discover exceptional properties in prime locations. From luxurious penthouses to serene suburban villas, we bring your perfect home within reach.</p>
+                            <div className="cta-buttons">
+                                <button className="btn-primary">Explore Properties</button>
+                                <button className="btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                        <div className="hero-image">
+                            <img src="/placeholder.svg?height=500&width=500" alt="Dream Home" />
+                        </div>
+                    </section>
+
+                    {/* Stats */}
+                    <section className="stats">
+                        <div className="stat-card">
+                            <div className="stat-number">500+</div>
+                            <div className="stat-label">Premium Properties</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-number">10K+</div>
+                            <div className="stat-label">Happy Clients</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-number">$2B+</div>
+                            <div className="stat-label">Properties Sold</div>
+                        </div>
+                    </section>
+
+                    {/* Featured Properties */}
+                    <section className="featured">
+                        <div className="featured-header">
+                            <h2>Featured Properties</h2>
+                            <p>Handpicked selections from our exclusive portfolio of luxury homes</p>
+                        </div>
+                        <div className="properties-grid">
+                            {properties.map(property => (
+                                <div key={property.id} className="property-card">
+                                    <img src={property.image || "/placeholder.svg"} alt={property.title} className="property-image" />
+                                    <div className="property-info">
+                                        <div className="property-title">{property.title}</div>
+                                        <div className="property-address">📍 {property.address}</div>
+                                        <div className="property-details">
+                                            <div className="property-detail">
+                                                <div className="detail-value">{property.beds}</div>
+                                                <div className="detail-label">Beds</div>
+                                            </div>
+                                            <div className="property-detail">
+                                                <div className="detail-value">{property.baths}</div>
+                                                <div className="detail-label">Baths</div>
+                                            </div>
+                                            <div className="property-detail">
+                                                <div className="detail-value">{property.sqft}</div>
+                                                <div className="detail-label">Size</div>
+                                            </div>
+                                        </div>
+                                        <div className="property-price">{property.price}</div>
+                                        <button className="view-btn">View Details</button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Features */}
+                    <section className="features">
+                        <div className="features-container">
+                            <div className="features-header">
+                                <h2>Why Choose Shelter Square?</h2>
+                            </div>
+                            <div className="features-grid">
+                                <div className="feature-card">
+                                    <div className="feature-icon">🎯</div>
+                                    <h3>Expert Guidance</h3>
+                                    <p>Our experienced agents provide personalized guidance every step of your journey.</p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">🏆</div>
+                                    <h3>Premium Selection</h3>
+                                    <p>Access an exclusive portfolio of verified, high-quality properties.</p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">💰</div>
+                                    <h3>Best Deals</h3>
+                                    <p>Competitive pricing and flexible financing options for your dream home.</p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">🔐</div>
+                                    <h3>Secure Process</h3>
+                                    <p>Complete transparency and security in every transaction.</p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">📱</div>
+                                    <h3>Digital Tools</h3>
+                                    <p>Advanced virtual tours, 3D walkthroughs, and instant notifications.</p>
+                                </div>
+                                <div className="feature-card">
+                                    <div className="feature-icon">⭐</div>
+                                    <h3>24/7 Support</h3>
+                                    <p>Round-the-clock customer support for all your queries.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CTA Section */}
+                    <section className="cta-section">
+                        <h2>Ready to Find Your Perfect Home?</h2>
+                        <p>Join thousands of satisfied homeowners who found their dream property with Shelter Square</p>
+                        <button className="cta-btn">Get Started Today</button>
+                    </section>
+
+                    {/* Footer */}
+                    <footer>
+                        <div className="footer-content">
+                            <div className="footer-section">
+                                <h3>About Shelter Square</h3>
+                                <p style={{fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)', lineHeight: '1.6'}}>
+                                    Your trusted partner in finding the perfect home since 2015.
+                                </p>
+                            </div>
+                            <div className="footer-section">
+                                <h3>Quick Links</h3>
+                                <ul>
+                                    <li><a href="#">Browse Properties</a></li>
+                                    <li><a href="#">About Us</a></li>
+                                    <li><a href="#">Agents</a></li>
+                                    <li><a href="#">Blog</a></li>
+                                </ul>
+                            </div>
+                            <div className="footer-section">
+                                <h3>Contact</h3>
+                                <ul>
+                                    <li><a href="mailto:info@sheltersquare.com">info@sheltersquare.com</a></li>
+                                    <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                                    <li>123 Property Lane, Real Estate City</li>
+                                </ul>
+                            </div>
+                            <div className="footer-section">
+                                <h3>Follow Us</h3>
+                                <ul>
+                                    <li><a href="#">Facebook</a></li>
+                                    <li><a href="#">Instagram</a></li>
+                                    <li><a href="#">Twitter</a></li>
+                                    <li><a href="#">LinkedIn</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div className="footer-bottom">
+                            <p>&copy; 2025 Shelter Square. All rights reserved. | Privacy Policy | Terms of Service</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
